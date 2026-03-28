@@ -1,0 +1,17 @@
+asgiref
+Django==4.2.16
+black
+click
+colorama
+mypy-extensions
+pathspec
+platformdirs
+pytz
+regex
+sqlparse
+tomli
+typing-extensions
+six
+pandas
+openpyxl
+xhtml2pdf==0.2.5

@@ -1,0 +1,93 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Product{% endblock title %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <div class="breadcrumbs-inner">
+        <div class="row m-0">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Product</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock breadcrumbs %}
+
+{% block content %}
+<div class="row">
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}" role="alert">
+        <div style="display:flex;justify-content: space-between;">
+            <div>{{ message }}</div>
+            <div><a href="{% url 'create-product' %}" style="text-decoration: none;">X</a></div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <strong class="card-title">Add Product</strong>
+            </div>
+            <div class="card-body">
+                <!-- Credit Card -->
+                <div id="pay-invoice">
+                    <div class="card-body">
+                        <form action="{% url 'create-product' %}" method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="name" class="control-label mb-1">Name</label>
+                                {{ form.name }}
+                            </div>
+                            <div class="form-group">
+                                <label for="product_unit" class="control-label mb-1">Product Unit</label>
+                                {{ form.product_unit }}
+                            </div>
+                            {% comment %} <div class="form-group">
+                                <label for="product_unit" class="control-label mb-1">Total Quantity</label>
+                                {{ form.total_quantity }}
+                            </div> {% endcomment %}
+                            <div class="form-group">
+                                <label for="price" class="control-label mb-1">Price</label>
+                                {{ form.price }}
+                            </div>
+                            <div>
+                                <button id="payment-button" type="submit" class="btn btn-lg btn-success btn-block">
+                                    <span id="payment-button-amount">Save</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div> <!-- .card -->
+
+    </div><!--/.col-->
+</div>
+<script>
+    // Debug form submission
+    document.querySelector('form').addEventListener('submit', function (e) {
+        console.log('Product form submitted');
+    });
+
+    // Make only required fields mandatory
+    let requiredFields = document.querySelectorAll('#name, #product_unit, #price');
+    requiredFields.forEach(field => {
+        if (field) field.required = true;
+    });
+</script>
+{% endblock content %}
